@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balaji | Portfolio</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+
+body{
+  background:linear-gradient(270deg,#4f46e5,#9333ea,#ec4899);
+  background-size:600% 600%;
+  animation:gradient 10s ease infinite;
+  color:white;
+}
+
+@keyframes gradient{
+  0%{background-position:0%}
+  50%{background-position:100%}
+  100%{background-position:0%}
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  padding:20px 50px;
+}
+
+nav button{
+  padding:8px 15px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+/* Hero */
+.hero{
+  text-align:center;
+  padding:80px 20px;
+}
+
+.hero img{
+  width:140px;
+  border-radius:50%;
+  border:4px solid white;
+  animation:float 3s infinite;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+
+/* Card */
+.card{
+  backdrop-filter:blur(10px);
+  background:rgba(255,255,255,0.1);
+  margin:30px auto;
+  width:85%;
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+  opacity:0;
+  transform:translateY(50px);
+  transition:0.8s;
+}
+
+.card.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Education Timeline */
+.timeline {
+  position: relative;
+  margin-top: 20px;
+  padding-left: 20px;
+  border-left: 3px solid rgba(255,255,255,0.3);
+}
+
+.edu-box {
+  margin: 20px 0;
+  padding: 20px;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(15px);
+  transform: translateX(-50px);
+  opacity: 0;
+  transition: 0.6s ease;
+  border: 1px solid rgba(255,255,255,0.2);
+  position: relative;
+}
+
+.edu-box::before {
+  content: "";
+  position: absolute;
+  left: -32px;
+  top: 20px;
+  width: 12px;
+  height: 12px;
+  background: #ec4899;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #ec4899, 0 0 20px #ec4899;
+}
+
+.edu-box:hover {
+  transform: translateX(10px) scale(1.02);
+  box-shadow: 0 0 20px rgba(236,72,153,0.5);
+}
+
+.edu-box.show {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* Skills */
+.skill{margin:15px 0;}
+.bar{height:10px;background:#333;border-radius:10px;}
+.fill{
+  height:10px;
+  border-radius:10px;
+  background:linear-gradient(90deg,#4f46e5,#ec4899);
+  width:0;
+}
+
+/* Projects */
+.project{
+  margin:15px 0;
+  padding:15px;
+  border-left:4px solid #ec4899;
+  transition:0.3s;
+}
+.project:hover{transform:translateX(10px);}
+
+/* Button */
+.btn{
+  margin-top:10px;
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+  background:white;
+  color:black;
+}
+.btn:hover{transform:scale(1.1);}
+
+.card h3{color:#ffd700;}
+a{color:#ffd700;text-decoration:none;}
+
+footer{text-align:center;padding:20px;opacity:0.8;}
+
+.dark{background:black;}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h2>Balaji</h2>
+  <button onclick="toggleMode()">🌙</button>
+</nav>
+
+<section class="hero">
+  <img src="https://via.placeholder.com/150">
+  <h1>Hi, I'm Balaji</h1>
+  <p>Entrepreneur | Developer | Startup Builder 🚀</p>
+  <button class="btn" onclick="scrollToContact()">Contact Me</button>
+</section>
+
+<section class="card">
+  <h2>About Me</h2>
+  <p>I am passionate about technology and business. I build projects that solve real-world problems and aim to become a successful entrepreneur.</p>
+</section>
+
+<!-- EDUCATION -->
+<section class="card">
+  <h2>Education</h2>
+
+  <div class="timeline">
+
+    <div class="edu-box">
+      <h3>🎓 B.C.A Computer Applications</h3>
+      <p><b>College:</b> SVCAS</p>
+      <p><b>University:</b> Bharathiyar University</p>
+      <p><b>Year:</b> 2024 – 2027</p>
+      <p><b>CGPA:</b> 8.0 / 10</p>
+    </div>
+
+    <div class="edu-box">
+      <h3>🏫 12th Grade</h3>
+      <p>Government School, Tirupur</p>
+      <p>Year: 2022</p>
+      <p>Percentage: 85%</p>
+    </div>
+
+    <div class="edu-box">
+      <h3>🏫 10th Grade</h3>
+      <p>Government School, Tirupur</p>
+      <p>Year: 2020</p>
+      <p>Percentage: 88%</p>
+    </div>
+
+    <div class="edu-box">
+      <h3>📜 Certifications</h3>
+      <ul>
+        <li>Web Development</li>
+        <li>JavaScript Course</li>
+        <li>UI/UX Basics</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<section class="card">
+  <h2>Skills</h2>
+
+  <div class="skill">HTML
+    <div class="bar"><div class="fill" data-width="90%"></div></div>
+  </div>
+
+  <div class="skill">CSS
+    <div class="bar"><div class="fill" data-width="85%"></div></div>
+  </div>
+
+  <div class="skill">JavaScript
+    <div class="bar"><div class="fill" data-width="80%"></div></div>
+  </div>
+
+  <div class="skill">Business Thinking
+    <div class="bar"><div class="fill" data-width="75%"></div></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Projects</h2>
+
+  <div class="project">
+    <h3>📊 Student Activity Tracker</h3>
+    <p>Tracks attendance and performance with dashboard analytics.</p>
+  </div>
+
+  <div class="project">
+    <h3>💰 Online Earning Platform</h3>
+    <p>Provides trusted online earning opportunities for students.</p>
+  </div>
+
+  <div class="project">
+    <h3>🌐 Portfolio Website</h3>
+    <p>Modern animated portfolio with responsive design.</p>
+  </div>
+</section>
+
+<section class="card" id="contact">
+  <h2>Contact</h2>
+
+  <p>📧 your-email@gmail.com</p>
+  <p>📱 +91 XXXXX XXXXX</p>
+  <p>📍 Tamil Nadu, India</p>
+
+  <p>💼 <a href="#">LinkedIn</a></p>
+  <p>💻 <a href="#">GitHub</a></p>
+
+  <button class="btn" onclick="sendMail()">Hire Me</button>
+</section>
+
+<footer>
+  🚀 Building startups & digital products
+</footer>
+
+<script>
+function toggleMode(){
+  document.body.classList.toggle("dark");
+}
+
+function scrollToContact(){
+  document.getElementById("contact").scrollIntoView({behavior:"smooth"});
+}
+
+function sendMail(){
+  window.location.href="mailto:your-email@gmail.com";
+}
+
+const cards=document.querySelectorAll(".card");
+const eduBoxes=document.querySelectorAll(".edu-box");
+
+window.addEventListener("scroll",()=>{
+  cards.forEach(card=>{
+    if(card.getBoundingClientRect().top<window.innerHeight-100){
+      card.classList.add("show");
+    }
+  });
+
+  eduBoxes.forEach(box=>{
+    if(box.getBoundingClientRect().top<window.innerHeight-100){
+      box.classList.add("show");
+    }
+  });
+
+  document.querySelectorAll(".fill").forEach(bar=>{
+    if(bar.getBoundingClientRect().top<window.innerHeight){
+      bar.style.width=bar.dataset.width;
+    }
+  });
+});
+</script>
+
+</body>
+</html>
+```
